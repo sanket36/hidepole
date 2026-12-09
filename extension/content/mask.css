@@ -1,0 +1,97 @@
+/* HidePole mask rendering. The engine sets a style class on <html>:
+   cloak-style-redacted (default) | cloak-style-blur | cloak-style-frosted */
+
+html.cloak-style-blur .cloak-el { filter: blur(8px) !important; }
+html.cloak-style-frosted .cloak-el { filter: blur(6px) saturate(1.15) !important; }
+html.cloak-style-redacted .cloak-el {
+  background: #0a0a0c !important;
+  color: transparent !important;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #0a0a0c;
+  filter: brightness(0) !important;
+}
+html.cloak-style-redacted .cloak-el * { color: transparent !important; }
+
+/* inline word/name masks */
+.cloak-m {
+  background: #0a0a0c;
+  color: transparent !important;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #0a0a0c;
+  padding: 0 1px;
+  text-shadow: none !important;
+}
+html.cloak-style-blur .cloak-m {
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none;
+  filter: blur(5px);
+}
+html.cloak-style-frosted .cloak-m {
+  background: rgba(200, 205, 215, 0.55) !important;
+  color: transparent !important;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* drawn boxes (page coordinates) */
+.cloak-box {
+  position: absolute;
+  z-index: 2147483001;
+  border-radius: 6px;
+  pointer-events: none;
+  background: #0a0a0c;
+  box-shadow: 0 0 0 1px rgba(10, 10, 12, 0.9);
+}
+html.cloak-style-blur .cloak-box:not([data-cloak-style]), .cloak-box[data-cloak-style="Blur"] {
+  background: rgba(12, 12, 16, 0.12);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+html.cloak-style-frosted .cloak-box:not([data-cloak-style]), .cloak-box[data-cloak-style="Frosted"] {
+  background: rgba(205, 210, 220, 0.55);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+}
+
+/* temporary reveal */
+html.cloak-reveal .cloak-el {
+  filter: none !important;
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+html.cloak-reveal .cloak-el * { color: inherit !important; }
+html.cloak-reveal .cloak-box { display: none !important; }
+html.cloak-reveal .cloak-m,
+html.cloak-reveal.cloak-style-redacted .cloak-m,
+html.cloak-reveal.cloak-style-frosted .cloak-m {
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none;
+  filter: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-cloak-preview] { outline: 2px solid #2fbf71 !important; outline-offset: -2px !important; }
+
+#__cloak_cover[open] {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  z-index: 2147483647 !important;
+  background: #111318 !important;
+}
+#__cloak_cover::backdrop { background: #111318; }

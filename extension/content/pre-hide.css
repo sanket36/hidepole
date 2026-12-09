@@ -1,0 +1,18 @@
+/* Anti-flash guard. The engine adds .__cloak_pending to <html> at
+   document_start and removes it once saved masks are applied.
+   This file is injected by the manifest, so page CSP cannot block it.
+
+   The visibility rule is intentionally NOT !important: a CSS animation
+   cannot override an !important declaration, which made the previous
+   fail-safe useless. With a normal declaration the animation below wins
+   after 5s, so a broken script can never leave the page blank for good.
+   While the engine is alive it removes the class at startup and, if it
+   cannot confirm the page, shows an opaque recovery guard at 2.5s. */
+
+html.__cloak_pending body {
+  visibility: hidden;
+  animation: __cloak_reveal_failsafe 1ms linear 5s forwards;
+}
+@keyframes __cloak_reveal_failsafe {
+  to { visibility: visible; }
+}

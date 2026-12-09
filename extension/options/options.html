@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HidePole — Settings</title>
+  <link rel="stylesheet" href="../fonts/plus-jakarta.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="sheet">
+    <header class="sheet-head">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="../assets/icon48.png" alt="" width="40" height="40" />
+        </div>
+        <div>
+          <h1>HidePole</h1>
+          <p>Webpage masking for screen sharing</p>
+        </div>
+      </div>
+      <span class="version" id="version"></span>
+    </header>
+
+    <section class="card intro">
+      <h2>How it works</h2>
+      <p>HidePole keeps saved masks on this device. Choose whether a mask applies to the current tab, page, or site. HidePole makes no network calls.</p>
+      <div class="chips">
+        <span class="chip"><b>Pick</b> hide one element</span>
+        <span class="chip"><b>Box</b> draw a cover</span>
+        <span class="chip"><b>Hide text</b> cover a word or phrase</span>
+        <span class="chip"><b>Hold Reveal</b> peek for 2s</span>
+      </div>
+      <p class="hint">Tip: when you present, share <b>the browser tab</b>, not the whole screen.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Saved sites</h2>
+        <span class="muted" id="siteCount">—</span>
+      </div>
+      <div id="siteList" class="site-list"></div>
+      <div id="emptyState" class="empty" hidden>
+        <b>No sites saved yet</b>
+        <p>Open a webpage, then use the HidePole popup or the on-page toolbar to save a mask.</p>
+      </div>
+    </section>
+
+    <footer class="sheet-foot">
+      <span>Stored locally with <code>chrome.storage</code>. No account, no server, no tracking.</span>
+      <button class="btn-ghost" id="exportBtn">Export masks</button>
+    </footer>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="options.js"></script>
+</body>
+</html>
